@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.OrderDetailMapper">
+
+  <insert id="insertBatch">
+    insert into order_detail (id, name, order_id, dish_id, setmeal_id, dish_flavor, number, amount, image)
+    values
+    <foreach collection="orderDetailList" item="order" separator=",">
+      (#{order.id}, #{order.name}, #{order.orderId}, #{order.dishId}, #{order.setmealId}, #{order.dishFlavor}, #{order.number}, #{order.amount}, #{order.image})
+    </foreach>
+  </insert>
+
+  <select id="orderByMap" parameterType="Map" resultType="com.sky.dto.GoodsSalesDTO">
+    select order_detail.name,sum(order_detail.number) number from order_detail left join orders on order_detail.order_id = orders.id
+
+    <where>
+      <if test="begin != null">
+        and orders.order_time &gt;= #{begin}
+      </if>
+      <if test="end != null">
+        and orders.order_time &lt;= #{end}
+      </if>
+      <if test="status !=null">
+        and orders.status = #{status}
+      </if>
+
+      group by order_detail.name
+
+      order by number desc
+
+      <if test="limit !=null">
+        limit #{limit}
+
+      </if>
+    </where>
+
+
+  </select>
+</mapper>
+

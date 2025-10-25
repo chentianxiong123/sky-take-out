@@ -13,4 +13,7 @@ public class OrderStatisticsVO implements Serializable {
 
     //派送中数量
     private Integer deliveryInProgress;
+
+    public OrderStatisticsVO(Integer toBeConfirmed, Integer confirmed, Integer deliveryInProgress) {
+    }
 }

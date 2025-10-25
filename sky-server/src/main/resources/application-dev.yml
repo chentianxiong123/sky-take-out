@@ -6,3 +6,13 @@ sky:
     database: sky_take_out
     username: root
     password: 123456
+  redis:
+    host: localhost
+    port: 6379
+  wechat:
+    appid: wx8ea3eec14fb1a57e
+    secret: d8ccb75fcd2885273909e3873173a0e7
+  shop:
+    address: 广东省广州市白云区石门街道鸦岗南便街
+  baidu:
+    ak: A2HIf26ruCMp4WhngltRR1aqzKLtK2PN
